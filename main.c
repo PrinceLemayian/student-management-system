@@ -24,6 +24,7 @@ void updateStudent();
 char calculateGrade(float avg);
 void bestStudent();
 void printStudent(Student *s);
+void deleteStudent();
 
 int main() {
   int choice;
@@ -35,7 +36,8 @@ int main() {
     printf("3. Search Student\n");
     printf("4. Update Student\n");
     printf("5. Best Performing Student\n");
-    printf("6. Exit\n");
+    printf("6. Delete Student\n");
+    printf("7. Exit\n");
 
     printf("Enter choice: ");
     scanf("%d", &choice);
@@ -62,6 +64,10 @@ int main() {
       break;
 
     case 6:
+      deleteStudent();
+      break;
+
+    case 7:
       printf("Exiting program...\n");
       break;
 
@@ -69,7 +75,7 @@ int main() {
       printf("Invalid choice!\n");
     }
 
-  } while (choice != 6);
+  } while (choice != 7);
 
   return 0;
 }
@@ -267,4 +273,42 @@ void bestStudent() {
 
   printf("\n===== BEST PERFORMING STUDENT =====\n");
   printStudent(&students[bestIndex]);
+}
+
+void deleteStudent() {
+  int admissionNo;
+  int found = 0;
+
+  printf("\nEnter admission number to delete: ");
+  scanf("%d", &admissionNo);
+
+  for (int i = 0; i < studentCount; i++) {
+    if (students[i].admissionNo == admissionNo) {
+
+      char confirm;
+      printf("Are you sure you want to delete %s? (y,n): ", students[i].name);
+      scanf(" %c", &confirm);
+
+      if (confirm != 'y' && confirm != 'Y') {
+        printf("Deletion cancelled.\n");
+        return;
+      }
+
+      // Shifting happens after confirmation
+      for (int j = i; j < studentCount - 1; j++) {
+        students[j] = students[j + 1];
+      }
+
+      studentCount--;
+
+      printf("\nStudent deleted successfully!\n");
+
+      found = 1;
+      break;
+    }
+  }
+
+  if (!found) {
+    printf("\nStudent not found.\n");
+  }
 }
