@@ -165,7 +165,15 @@ void addStudent() {
   for (int i = 0; i < 3; i++) {
     float mark;
     printf("Enter marks for subject %d: ", i + 1);
-    scanf("%f", &mark);
+
+    // Number input validation
+    if (scanf("%f", &mark) != 1) {
+      printf("Invalid input. Please enter a number.\n");
+      while (getchar() != '\n')
+        ;  // flush buffer
+      i--; // retry same subject
+      continue;
+    }
 
     // Checking if the marks are valid
     if (mark < 0 || mark > 100) {
@@ -203,6 +211,11 @@ void displayStudents() {
 
 // Searching for students
 void searchStudent() {
+  if (studentCount == 0) {
+    printf("\nNo students available.\n");
+    return;
+  }
+
   int choice;
   int found = 0;
 
@@ -248,6 +261,11 @@ void searchStudent() {
 
 // Updating students
 void updateStudent() {
+  if (studentCount == 0) {
+    printf("\nNo students available.\n");
+    return;
+  }
+
   int admissionNo;
   int found = 0;
 
@@ -263,7 +281,15 @@ void updateStudent() {
       for (int j = 0; j < 3; j++) {
         float mark;
         printf("Enter new marks for subject %d: ", j + 1);
-        scanf("%f", &mark);
+
+        // Number input validation
+        if (scanf("%f", &mark) != 1) {
+          printf("Invalid input. Please enter a number.\n");
+          while (getchar() != '\n')
+            ;  // flush buffer
+          j--; // retry same subject
+          continue;
+        }
 
         if (mark < 0 || mark > 100) {
           printf("Invalid marks. Enter between 0 and 100.\n");
@@ -310,6 +336,11 @@ void bestStudent() {
 
 // Deleting a student
 void deleteStudent() {
+  if (studentCount == 0) {
+    printf("\nNo students available.\n");
+    return;
+  }
+
   int admissionNo;
   int found = 0;
 
