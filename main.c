@@ -22,8 +22,9 @@ void displayStudents();
 void searchStudent();
 void updateStudent();
 char calculateGrade(float avg);
+void bestStudent()
 
-int main() {
+    int main() {
   int choice;
 
   do {
@@ -32,7 +33,8 @@ int main() {
     printf("2. Display Students\n");
     printf("3. Search Student\n");
     printf("4. Update Student\n");
-    printf("5. Exit\n");
+    printf("5. Best Performing Student\n");
+    printf("6. Exit\n");
 
     printf("Enter choice: ");
     scanf("%d", &choice);
@@ -55,6 +57,10 @@ int main() {
       break;
 
     case 5:
+      bestStudent();
+      break;
+
+    case 6:
       printf("Exiting program...\n");
       break;
 
