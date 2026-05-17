@@ -152,7 +152,7 @@ void displayStudents() {
     return;
   }
 
-  printf("\n STUDENT RECORDS \n");
+  printf("\n===== STUDENT RECORDS =====\n");
 
   for (int i = 0; i < studentCount; i++) {
     printf("\nStudent %d", i + 1);
@@ -162,24 +162,42 @@ void displayStudents() {
 
 // Searching for students
 void searchStudent() {
-  int admissionNo;
+  int choice;
   int found = 0;
 
-  printf("\nEnter admission number to search: ");
-  scanf("%d", &admissionNo);
+  printf("\nSearch by:\n");
+  printf("1. Admission Number\n");
+  printf("2. Name\n");
+  printf("Enter Choice: ");
+  scanf("%d", &choice);
 
-  for (int i = 0; i < studentCount; i++) {
-    if (students[i].admissionNo == admissionNo) {
-      printf("\nStudent Found\n");
-      printf("Name: %s\n", students[i].name);
-      printf("Admission Number: %d\n", students[i].admissionNo);
-      printf("Age: %d\n", students[i].age);
-      printf("Average: %.2f\n", students[i].average);
-      printf("Grade: %c\n", students[i].grade);
+  if (choice == 1) {
+    int admissionNo;
+    printf("\nEnter admission number: ");
+    scanf("%d", &admissionNo);
 
-      found = 1;
-      break;
+    for (int i = 0; i < studentCount; i++) {
+      if (students[i].admissionNo == admissionNo) {
+        printStudent(&students[i]);
+        found = 1;
+        break;
+      }
     }
+  } else if (choice == 2) {
+    char name[50];
+    printf("\nEnter student name: ");
+    scanf(" %[^\n]", name);
+
+    for (int i = 0; i < studentCount; i++) {
+      if (strstr(students[i].name, name) != NULL) {
+        printStudent(&students[i]);
+        found = 1; // no break as it may match multiple students
+      }
+    }
+
+  } else {
+    printf("Invalid choice.\n");
+    return;
   }
 
   if (!found) {
@@ -218,7 +236,6 @@ void updateStudent() {
       students[i].grade = calculateGrade(students[i].average);
 
       printf("\nStudent record updated successfully!\n");
-
       found = 1;
       break;
     }
