@@ -129,6 +129,7 @@ void displayStudents() {
 
   for (int i = 0; i < studentCount; i++) {
     printf("\nStudent %d\n", i + 1);
+    printf("-------------------------\n");
     printf("Name: %s\n", students[i].name);
     printf("Admission Number: %d\n", students[i].admissionNo);
     printf("Age: %d\n", students[i].age);
@@ -141,5 +142,31 @@ void displayStudents() {
 
     printf("\nAverage: %.2f\n", students[i].average);
     printf("Grade: %c\n", students[i].grade);
+  }
+}
+
+void searchStudent() {
+  int admissionNo;
+  int found = 0;
+
+  printf("\nEnter admission number to search: ");
+  scanf("%d", &admissionNo);
+
+  for (int i = 0; i < studentCount; i++) {
+    if (students[i].admissionNo == admissionNo) {
+      printf("\nStudent Found\n");
+      printf("Name: %s\n", students[i].name);
+      printf("Admission Number: %d\n", students[i].admissionNo);
+      printf("Age: %d\n", students[i].age);
+      printf("Average: %.2f\n", students[i].average);
+      printf("Grade: %c\n", students[i].grade);
+
+      found = 1;
+      break;
+    }
+  }
+
+  if (!found) {
+    printf("\nStudent not found.\n");
   }
 }
