@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 
+// Defining max student capacity constant
 #define MAX_STUDENTS 100
 
 typedef struct {
@@ -12,6 +13,7 @@ typedef struct {
   char grade;
 } Student;
 
+// Create array for storing student records && student counter variable
 Student students[MAX_STUDENTS];
 int studentCount = 0;
 
