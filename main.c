@@ -146,8 +146,13 @@ void addStudent() {
     }
   }
 
-  printf("Enter age: ");
-  scanf("%d", &s->age);
+  // age validation
+  do {
+    printf("Enter age: ");
+    scanf("%d", &s->age);
+    if (s->age < 10 || s->age > 100)
+      printf("Invalid age. Enter between 10 and 100.\n");
+  } while (s->age < 10 || s->age > 100);
 
   float total = 0;
 
