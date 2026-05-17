@@ -124,17 +124,19 @@ void addStudent() {
   float total = 0;
 
   for (int i = 0; i < 3; i++) {
+    float mark;
     printf("Enter marks for subject %d: ", i + 1);
-    scanf("%f", &s->marks[i]);
+    scanf("%f", &mark);
 
     // Checking if the marks are valid
-    if (s->marks[i] < 0 || s->marks[i] > 100) {
+    if (mark < 0 || mark > 100) {
       printf("Invalid marks. Enter between 0 and 100.\n");
       i--; // retry same subject
       continue;
     }
 
-    total += s->marks[i];
+    s->marks[i] = mark; // Only write if the mark is valid
+    total += mark;
   }
 
   s->average = total / 3;
@@ -220,16 +222,18 @@ void updateStudent() {
       printf("\nUpdating marks for %s\n", students[i].name);
 
       for (int j = 0; j < 3; j++) {
+        float mark;
         printf("Enter new marks for subject %d: ", j + 1);
-        scanf("%f", &students[i].marks[j]);
+        scanf("%f", &mark);
 
-        if (students[i].marks[j] < 0 || students[i].marks[j] > 100) {
+        if (mark < 0 || mark > 100) {
           printf("Invalid marks. Enter between 0 and 100.\n");
           j--;
           continue;
         }
 
-        total += students[i].marks[j];
+        students[i].marks[j] = mark;
+        total += mark;
       }
 
       students[i].average = total / 3;
@@ -261,9 +265,6 @@ void bestStudent() {
     }
   }
 
-  printf("\n BEST PERFORMING STUDENT \n");
-  printf("Name: %s\n", students[bestIndex].name);
-  printf("Admission Number: %d\n", students[bestIndex].admissionNo);
-  printf("Average: %.2f\n", students[bestIndex].average);
-  printf("Grade: %c\n", students[bestIndex].grade);
+  printf("\n===== BEST PERFORMING STUDENT =====\n");
+  printStudent(&students[bestIndex]);
 }
