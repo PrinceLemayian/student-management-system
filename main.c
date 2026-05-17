@@ -42,6 +42,7 @@ int main() {
   return 0;
 }
 
+// Grade calculation logic
 char calculateGrade(float avg) {
   if (avg >= 70) {
     return 'A';
@@ -54,4 +55,41 @@ char calculateGrade(float avg) {
   } else {
     return 'E';
   }
+}
+
+// Adding students
+void addStudent() {
+  Student *s = &students[studentCount];
+
+  printf("\nEnter student name: ");
+  scanf(" %[^\n]", s->name);
+
+  printf("Enter admission number: ");
+  scanf("%d", &s->admissionNo);
+
+  printf("Enter age: ");
+  scanf("%d", &s->age);
+
+  float total = 0;
+
+  for (int i = 0; i < 3; i++) {
+    printf("Enter marks for subject %d: ", i + 1);
+    scanf("%f", &s->marks[i]);
+
+    // Checking if the marks are valid
+    if (s->marks[i] < 0 || s->marks[i] > 100) {
+      printf("Invalid marks. Enter between 0 and 100.\n");
+      i--; // retry same subject
+      continue;
+    }
+
+    total += s->marks[i];
+  }
+
+  s->average = total / 3;
+  s->grade = calculateGrade(s->average);
+
+  studentCount++;
+
+  printf("\nStudent added successfully!\n");
 }
