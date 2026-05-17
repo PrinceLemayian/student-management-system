@@ -25,6 +25,7 @@ char calculateGrade(float avg);
 void bestStudent();
 void printStudent(Student *s);
 void deleteStudent();
+void sortStudents();
 
 int main() {
   int choice;
@@ -37,7 +38,8 @@ int main() {
     printf("4. Update Student\n");
     printf("5. Best Performing Student\n");
     printf("6. Delete Student\n");
-    printf("7. Exit\n");
+    printf("7. Sort Students by Average\n");
+    printf("8. Exit\n");
 
     printf("Enter choice: ");
     scanf("%d", &choice);
@@ -68,6 +70,10 @@ int main() {
       break;
 
     case 7:
+      sortStudents();
+      break;
+
+    case 8:
       printf("Exiting program...\n");
       break;
 
@@ -75,7 +81,7 @@ int main() {
       printf("Invalid choice!\n");
     }
 
-  } while (choice != 7);
+  } while (choice != 8);
 
   return 0;
 }
@@ -275,6 +281,7 @@ void bestStudent() {
   printStudent(&students[bestIndex]);
 }
 
+// Deleting a student
 void deleteStudent() {
   int admissionNo;
   int found = 0;
@@ -311,4 +318,44 @@ void deleteStudent() {
   if (!found) {
     printf("\nStudent not found.\n");
   }
+}
+
+// Sorting Students
+void sortStudents() {
+  if (studentCount == 0) {
+    printf("\nNo students available.\n");
+    return;
+  }
+
+  int order;
+  printf("\nSort by:\n");
+  printf("1. Highest average first\n");
+  printf("2. Lowest average first\n");
+  printf("Enter choice: ");
+  scanf("%d", &order);
+
+  if (order != 1 && order != 2) {
+    printf("Invalid choice.\n");
+    return;
+  }
+
+  Student temp;
+
+  for (int i = 0; i < studentCount - 1; i++) {
+    for (int j = i + 1; j < studentCount; j++) {
+
+      // Flip the comparison based on order
+      int shouldSwap = (order == 1) ? students[j].average > students[i].average
+                                    : students[j].average < students[i].average;
+
+      if (shouldSwap) {
+        temp = students[i];
+        students[i] = students[j];
+        students[j] = temp;
+      }
+    }
+  }
+
+  printf("\nStudents sorted successfully!\n");
+  displayStudents();
 }
