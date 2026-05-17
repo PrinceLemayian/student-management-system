@@ -37,6 +37,31 @@ int main() {
     printf("Enter choice: ");
     scanf("%d", &choice);
 
+    switch (choice) {
+    case 1:
+      addStudent();
+      break;
+
+    case 2:
+      displayStudents();
+      break;
+
+    case 3:
+      searchStudent();
+      break;
+
+    case 4:
+      updateStudent();
+      break;
+
+    case 5:
+      printf("Exiting program...\n");
+      break;
+
+    default:
+      printf("Invalid choice!\n");
+    }
+
   } while (choice != 5);
 
   return 0;
