@@ -49,7 +49,13 @@ int main() {
     printf("8. Exit\n");
 
     printf("Enter choice: ");
-    scanf("%d", &choice);
+    if (scanf("%d", &choice) != 1) {
+      printf("Invalid input. Please enter a number.\n");
+      while (getchar() != '\n')
+        ; // flush buffer
+      choice = 0;
+      continue; // skip switch and reprint the menu
+    }
 
     switch (choice) {
     case 1:
