@@ -26,8 +26,11 @@ void bestStudent();
 void printStudent(Student *s);
 void deleteStudent();
 void sortStudents();
+void saveToFile();
+void loadFromFile();
 
 int main() {
+  loadFromFile();
   int choice;
 
   do {
@@ -74,6 +77,7 @@ int main() {
       break;
 
     case 8:
+      saveToFile();
       printf("Exiting program...\n");
       break;
 
@@ -358,4 +362,49 @@ void sortStudents() {
 
   printf("\nStudents sorted successfully!\n");
   displayStudents();
+}
+
+// Saving to file
+void saveToFile() {
+  FILE *file = fopen("students.txt", "w");
+
+  if (file == NULL) {
+    printf("Error opening file.\n");
+    return;
+  }
+
+  for (int i = 0; i < studentCount; i++) {
+    fprintf(file,
+            "%s|%d|%d|%.2f|%.2f|%.2f|%.2f|%c\n", // delimiter to separate fields
+            students[i].name, students[i].admissionNo, students[i].age,
+            students[i].marks[0], students[i].marks[1], students[i].marks[2],
+            students[i].average, students[i].grade);
+  }
+
+  fclose(file);
+
+  printf("\nRecords saved to file successfully!\n");
+}
+
+// Loading from File
+void loadFromFile() {
+  FILE *file = fopen("students.txt", "r");
+
+  if (file == NULL) {
+    return;
+  }
+
+  studentCount = 0; // reset before loading
+
+  while (
+      studentCount < MAX_STUDENTS &&
+      fscanf(file, "%[^|]|%d|%d|%f|%f|%f|%f|%c\n", students[studentCount].name,
+             &students[studentCount].admissionNo, &students[studentCount].age,
+             &students[studentCount].marks[0], &students[studentCount].marks[1],
+             &students[studentCount].marks[2], &students[studentCount].average,
+             &students[studentCount].grade) == 8) {
+    studentCount++;
+  }
+
+  fclose(file);
 }
