@@ -5,10 +5,14 @@
 #define MAX_STUDENTS 100
 
 typedef struct {
+  float subject[3];
+} Marks;
+
+typedef struct {
   char name[50];
   int admissionNo;
   int age;
-  float marks[3];
+  Marks marks; // nested struct
   float average;
   char grade;
 } Student;
@@ -112,7 +116,7 @@ void printStudent(Student *s) {
   printf("Age:              %d\n", s->age);
   printf("Marks:            ");
   for (int j = 0; j < 3; j++) {
-    printf("%.2f ", s->marks[j]);
+    printf("%.2f ", s->marks.subject[j]);
   }
   printf("\nAverage:          %.2f\n", s->average);
   printf("Grade:            %c\n", s->grade);
@@ -151,7 +155,7 @@ void addStudent() {
       continue;
     }
 
-    s->marks[i] = mark; // Only write if the mark is valid
+    s->marks.subject[i] = mark; // Only write if the mark is valid
     total += mark;
   }
 
@@ -248,7 +252,7 @@ void updateStudent() {
           continue;
         }
 
-        students[i].marks[j] = mark;
+        students[i].marks.subject[j] = mark;
         total += mark;
       }
 
@@ -377,8 +381,9 @@ void saveToFile() {
     fprintf(file,
             "%s|%d|%d|%.2f|%.2f|%.2f|%.2f|%c\n", // delimiter to separate fields
             students[i].name, students[i].admissionNo, students[i].age,
-            students[i].marks[0], students[i].marks[1], students[i].marks[2],
-            students[i].average, students[i].grade);
+            students[i].marks.subject[0], students[i].marks.subject[1],
+            students[i].marks.subject[2], students[i].average,
+            students[i].grade);
   }
 
   fclose(file);
@@ -400,8 +405,10 @@ void loadFromFile() {
       studentCount < MAX_STUDENTS &&
       fscanf(file, "%[^|]|%d|%d|%f|%f|%f|%f|%c\n", students[studentCount].name,
              &students[studentCount].admissionNo, &students[studentCount].age,
-             &students[studentCount].marks[0], &students[studentCount].marks[1],
-             &students[studentCount].marks[2], &students[studentCount].average,
+             &students[studentCount].marks.subject[0],
+             &students[studentCount].marks.subject[1],
+             &students[studentCount].marks.subject[2],
+             &students[studentCount].average,
              &students[studentCount].grade) == 8) {
     studentCount++;
   }
