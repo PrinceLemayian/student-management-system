@@ -23,6 +23,7 @@ void searchStudent();
 void updateStudent();
 char calculateGrade(float avg);
 void bestStudent();
+void printStudent(Student *s);
 
 int main() {
   int choice;
@@ -68,7 +69,7 @@ int main() {
       printf("Invalid choice!\n");
     }
 
-  } while (choice != 5);
+  } while (choice != 6);
 
   return 0;
 }
@@ -88,8 +89,27 @@ char calculateGrade(float avg) {
   }
 }
 
+void printStudent(Student *s) {
+  printf("\n-------------------------\n");
+  printf("Name:             %s\n", s->name);
+  printf("Admission Number: %d\n", s->admissionNo);
+  printf("Age:              %d\n", s->age);
+  printf("Marks:            ");
+  for (int j = 0; j < 3; j++) {
+    printf("%.2f ", s->marks[j]);
+  }
+  printf("\nAverage:          %.2f\n", s->average);
+  printf("Grade:            %c\n", s->grade);
+  printf("-------------------------\n");
+}
+
 // Adding students
 void addStudent() {
+  if (studentCount >= MAX_STUDENTS) {
+    printf("Student capacity reached!\n");
+    return;
+  }
+
   Student *s = &students[studentCount];
 
   printf("\nEnter student name: ");
@@ -135,20 +155,8 @@ void displayStudents() {
   printf("\n STUDENT RECORDS \n");
 
   for (int i = 0; i < studentCount; i++) {
-    printf("\nStudent %d\n", i + 1);
-    printf("-------------------------\n");
-    printf("Name: %s\n", students[i].name);
-    printf("Admission Number: %d\n", students[i].admissionNo);
-    printf("Age: %d\n", students[i].age);
-
-    printf("Marks: ");
-
-    for (int j = 0; j < 3; j++) {
-      printf("%.2f ", students[i].marks[j]);
-    }
-
-    printf("\nAverage: %.2f\n", students[i].average);
-    printf("Grade: %c\n", students[i].grade);
+    printf("\nStudent %d", i + 1);
+    printStudent(&students[i]);
   }
 }
 
@@ -196,6 +204,12 @@ void updateStudent() {
       for (int j = 0; j < 3; j++) {
         printf("Enter new marks for subject %d: ", j + 1);
         scanf("%f", &students[i].marks[j]);
+
+        if (students[i].marks[j] < 0 || students[i].marks[j] > 100) {
+          printf("Invalid marks. Enter between 0 and 100.\n");
+          j--;
+          continue;
+        }
 
         total += students[i].marks[j];
       }
