@@ -22,9 +22,9 @@ void displayStudents();
 void searchStudent();
 void updateStudent();
 char calculateGrade(float avg);
-void bestStudent()
+void bestStudent();
 
-    int main() {
+int main() {
   int choice;
 
   do {
@@ -213,4 +213,26 @@ void updateStudent() {
   if (!found) {
     printf("\nStudent not found.\n");
   }
+}
+
+// Finding the best student
+void bestStudent() {
+  if (studentCount == 0) {
+    printf("\nNo students available.\n");
+    return;
+  }
+
+  int bestIndex = 0;
+
+  for (int i = 1; i < studentCount; i++) {
+    if (students[i].average > students[bestIndex].average) {
+      bestIndex = i;
+    }
+  }
+
+  printf("\n BEST PERFORMING STUDENT \n");
+  printf("Name: %s\n", students[bestIndex].name);
+  printf("Admission Number: %d\n", students[bestIndex].admissionNo);
+  printf("Average: %.2f\n", students[bestIndex].average);
+  printf("Grade: %c\n", students[bestIndex].grade);
 }
