@@ -118,3 +118,28 @@ void addStudent() {
 
   printf("\nStudent added successfully!\n");
 }
+
+void displayStudents() {
+  if (studentCount == 0) {
+    printf("\nNo students available.\n");
+    return;
+  }
+
+  printf("\n STUDENT RECORDS \n");
+
+  for (int i = 0; i < studentCount; i++) {
+    printf("\nStudent %d\n", i + 1);
+    printf("Name: %s\n", students[i].name);
+    printf("Admission Number: %d\n", students[i].admissionNo);
+    printf("Age: %d\n", students[i].age);
+
+    printf("Marks: ");
+
+    for (int j = 0; j < 3; j++) {
+      printf("%.2f ", students[i].marks[j]);
+    }
+
+    printf("\nAverage: %.2f\n", students[i].average);
+    printf("Grade: %c\n", students[i].grade);
+  }
+}
