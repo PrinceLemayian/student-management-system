@@ -138,6 +138,14 @@ void addStudent() {
   printf("Enter admission number: ");
   scanf("%d", &s->admissionNo);
 
+  // Duplicate Checking
+  for (int i = 0; i < studentCount; i++) {
+    if (students[i].admissionNo == s->admissionNo) {
+      printf("Admission number already exists!\n");
+      return;
+    }
+  }
+
   printf("Enter age: ");
   scanf("%d", &s->age);
 
