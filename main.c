@@ -119,6 +119,7 @@ void addStudent() {
   printf("\nStudent added successfully!\n");
 }
 
+// Displaying students
 void displayStudents() {
   if (studentCount == 0) {
     printf("\nNo students available.\n");
@@ -145,6 +146,7 @@ void displayStudents() {
   }
 }
 
+// Searching for students
 void searchStudent() {
   int admissionNo;
   int found = 0;
@@ -160,6 +162,42 @@ void searchStudent() {
       printf("Age: %d\n", students[i].age);
       printf("Average: %.2f\n", students[i].average);
       printf("Grade: %c\n", students[i].grade);
+
+      found = 1;
+      break;
+    }
+  }
+
+  if (!found) {
+    printf("\nStudent not found.\n");
+  }
+}
+
+// Updating students
+void updateStudent() {
+  int admissionNo;
+  int found = 0;
+
+  printf("\nEnter admission number to update: ");
+  scanf("%d", &admissionNo);
+
+  for (int i = 0; i < studentCount; i++) {
+    if (students[i].admissionNo == admissionNo) {
+      float total = 0;
+
+      printf("\nUpdating marks for %s\n", students[i].name);
+
+      for (int j = 0; j < 3; j++) {
+        printf("Enter new marks for subject %d: ", j + 1);
+        scanf("%f", &students[i].marks[j]);
+
+        total += students[i].marks[j];
+      }
+
+      students[i].average = total / 3;
+      students[i].grade = calculateGrade(students[i].average);
+
+      printf("\nStudent record updated successfully!\n");
 
       found = 1;
       break;
