@@ -1,82 +1,75 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/AKaeQwHN)
-[![Open in Visual Studio Code](https://classroom.github.com/assets/open-in-vscode-2e0aaae1b6195c2367325f4f02e2d04e9abb55f0b24a779b69b11b9e10269abc.svg)](https://classroom.github.com/online_ide?assignment_repo_id=23904577&assignment_repo_type=AssignmentRepo)
-
 # Student Management System
+
+A menu-driven console application built in C for managing student academic records. Built as a personal lab project at Dedan Kimathi University of Technology.
+
+---
+
+## Table of Contents
+
+- [Overview](#overview)
+- [Features](#features)
+- [Grade Calculation](#grade-calculation)
+- [File Structure](#file-structure)
+- [How to Compile and Run](#how-to-compile-and-run)
+- [Program Explanation](#program-explanation)
+  - [Structures Used](#structures-used)
+  - [Functions Used](#functions-used)
+  - [Pointer Usage](#pointer-usage)
+  - [Challenges Faced](#challenges-faced)
+
+---
 
 ## Overview
 
-In this assignment, you are required to build a menu-driven Student Management System using the C programming language.
+The **Student Management System** is a menu-driven console application written in C, developed as a university lab assignment at Dedan Kimathi University of Technology. It allows users to manage student records efficiently through a simple terminal-based interface.
 
-The purpose of this project is to help you practice and demonstrate your understanding of the things we have learnt through out our lab sessions.
+It was built to demonstrate understanding of core C programming concepts including:
 
-## Project Requirements
+- Structures and nested structures
+- Arrays of structures
+- Functions
+- Pointers with the `->` operator
+- File handling
+- Input validation
+- Sorting and searching algorithms
+- Menu-driven program design
 
-Your program should manage student records. Each student record must contain:
+---
 
-- Name
-- Admission Number
-- Age
-- Marks for 3 subjects
-- Average Marks
-- Grade
+## Features
 
-## Required Functionalities
+| #   | Feature                 | Description                                                                                                     |
+| --- | ----------------------- | --------------------------------------------------------------------------------------------------------------- |
+| 1   | Add Student             | Input student details; average and grade are calculated automatically; duplicate admission numbers are rejected |
+| 2   | Display All Students    | Prints all stored student records in a clean formatted layout                                                   |
+| 3   | Search Student          | Find a student by admission number or partial name match using `strstr()`                                       |
+| 4   | Update Student          | Updates a student's marks and recalculates their average and grade                                              |
+| 5   | Best Performing Student | Displays the student with the highest average marks                                                             |
+| 6   | Delete Student          | Removes a student record with a confirmation prompt before deletion                                             |
+| 7   | Sort Students           | Sort all records by average marks — highest or lowest first                                                     |
+| 8   | Exit                    | Saves all records to file and exits the program                                                                 |
 
-Your program must include the following features:
+---
 
-### 1. Add Student
+## Example Output
 
-Allow the user to input student details. The program should:
+```
+===== STUDENT RECORDS =====
 
-- Store the student record
-- Calculate the average marks automatically
-- Determine the grade automatically
-
-### 2. Display All Students
-
-Display all student records in a clean and readable format.
-
-Example output:
-
-```text
-Name: Alice
+Student 1
+-------------------------
+Name:             Alice Mwangi
 Admission Number: 1023
-Age: 19
-Average: 67.33
-Grade: B
+Age:              19
+Marks:            78.00  67.00  82.00
+Average:          75.67
+Grade:            A
+-------------------------
 ```
 
-### 3. Search Student
-
-Allow the user to search for a student using their admission number.
-
-### 4. Update Student
-
-Allow the user to:
-
-- Update student marks
-- Recalculate the average
-- Recalculate the grade
-
-### 5. Best Performing Student
-
-Display the student with the highest average marks.
-
-## Technical Requirements
-
-Your program **must**:
-
-- Use at least one `struct`
-- Use an array of structs
-- Use functions
-- Use at least one pointer with a structure
-- Use meaningful variable names
-- Be menu-driven
-- Compile successfully without errors or warnings
+---
 
 ## Grade Calculation
-
-Use the following grading system:
 
 | Average Marks | Grade |
 | ------------- | ----- |
@@ -86,117 +79,202 @@ Use the following grading system:
 | 40 – 49       | D     |
 | Below 40      | E     |
 
+---
+
 ## File Structure
 
-Your repository must contain:
-
-```text
+```
 .
-├── main.c
-└── README.md
+├── main.c       # All program source code
+└── README.md    # Project documentation
 ```
 
-## Git Requirements
+---
 
-You are required to:
+## How to Compile and Run
 
-- Push your work to GitHub
-- Make regular, incremental commits as you build each feature
-- Use meaningful commit messages
-
-Example commit messages:
+**Requirements:** GCC compiler
 
 ```bash
-git commit -m "Add student struct definition"
-git commit -m "Implement add student functionality"
-git commit -m "Add grade calculation logic"
-git commit -m "Fix search function bug"
+# Compile
+gcc main.c -o main
+
+# With stricter warning checks (recommended)
+gcc -Wall -Wextra -o main main.c
 ```
 
-## Submission Rules
+**Run on Linux / macOS:**
 
-- Late submissions will not be accepted
-- Your code must be your own work — copying from your colleagues is prohibited
-- You must be able to explain your code, use comments where appropriate
+```bash
+./main
+```
 
-## Bonus Features (Optional)
+**Run on Windows:**
 
-You may earn bonus points for implementing any of the following:
+```bash
+main.exe
+```
 
-- File handling (save/load records from a file)
-- Delete student functionality
-- Sort students by average marks
-- Improved menu and output formatting
-- Input validation
-- Nested structures
+**Sample interaction:**
 
-<!-- Edit the section below -->
+```
+===== STUDENT MANAGEMENT SYSTEM =====
+1. Add Student
+2. Display Students
+3. Search Student
+4. Update Student
+5. Best Performing Student
+6. Exit
+======================================
+Enter choice: 1
 
-## Student Submission Section
+Enter student name: Alice Mwangi
+Enter admission number: 1023
+Enter age: 19
+Enter marks for subject 1: 72
+Enter marks for subject 2: 65
+Enter marks for subject 3: 58
 
-> **Instructions:** Fill in all sections below before submitting. Incomplete README sections may affect your marks.
+Student added successfully!
+```
 
 ---
 
-## Student Information
+## Technical Highlights
 
-**Full Name:**
-Riamet Prince Lemayian
+### Nested Structures
 
-**Admission Number:**
-C026-01-0972/2025
+Subject marks are stored using a nested struct, keeping the data model clean and grouped:
 
-**Class:**
-Computer Science
+```c
+typedef struct {
+    float subject[3];
+} Marks;
+
+typedef struct {
+    char name[50];
+    int admissionNo;
+    int age;
+    Marks marks;
+    float average;
+    char grade;
+} Student;
+```
+
+### File Handling
+
+Records are automatically saved to and loaded from `students.txt` using pipe-delimited formatting so that names with spaces are parsed safely:
+
+```
+Alice Mwangi|1023|19|78.00|67.00|82.00|75.67|A
+```
+
+- Records load automatically on program startup
+- Records save automatically on exit
+- Array overflow is prevented during loading
+
+### Input Validation
+
+The program va#lidates:
+
+- Marks outside the range 0–100 (retries the same subject)
+- Duplicate admission numbers
+- Empty student lists before performing operations
 
 ---
 
-## Program Explanation
+## Technologies Used
+
+- C Programming Language
+- GCC Compiler
+- Standard C Libraries: `stdio.h`, `string.h`
+
+---
 
 ### Structures Used
 
-Explain the structures you defined and why you used them.
-
 ```text
-Example:
-I used the ------- structure to ------
-```
+I used the Student structure to group all related data for a single student
+into one unit. This makes it easy to manage multiple students using an array
+of structs (Student students[MAX_STUDENTS]) rather than maintaining separate
+arrays for each field.
 
----
+Fields:
+  name[50]     - stores the student's full name
+  admissionNo  - unique identifier for searching and updating
+  age          - student's age in years
+  marks[3]     - array holding marks for three subjects
+  average      - computed mean of the three subject marks
+  grade        - single character grade derived from the average
+```
 
 ### Functions Used
 
-List and briefly explain each function in your program. Add more functions if you have more,....
-
 ```text
-Example:
-addStudent()      -
-displayStudents() -
-searchStudent()   -
-updateStudent()   -
-bestStudent()     -
-calculateGrade()  -
-```
+addStudent()      - Takes user input for a new student, validates marks (0–100),
+                    calculates the average, assigns a grade, and stores the
+                    record in the global array.
 
----
+displayStudents() - Iterates over all stored records and prints each student's
+                    details in a clean, labelled format.
+
+searchStudent()   - Prompts for an admission number and scans the array to find
+                    and display the matching record, or reports not found.
+
+updateStudent()   - Finds a student by admission number, prompts for new marks,
+                    then recalculates and updates their average and grade.
+
+bestStudent()     - Loops through all records tracking the highest average,
+                    then prints that student's full details.
+
+calculateGrade()  - Receives a float average and returns the corresponding
+                    letter grade character using a chain of if conditions.
+```
 
 ### Pointer Usage
 
-Explain where and why you used pointers in your program.
+```text
+I used a pointer to Student (Student *s) inside addStudent() to directly
+reference the next available slot in the global students array:
+
+    Student *s = &students[studentCount];
+
+Instead of copying values back and forth, the pointer lets me write
+directly into the array element using the arrow operator (s->name,
+s->admissionNo, etc.). This avoids unnecessary data copying and is
+the idiomatic C way to work with structs in arrays.
+
+The same pointer pattern is reused in updateStudent() to locate and
+modify an existing record in place.
+```
+
+### Challenges Faced
 
 ```text
-Example:
-I used a pointer to ----
+1. Reading strings with spaces
+   scanf("%s") stops at whitespace, so names like "Alice Mwangi" would
+   only capture "Alice". Fixed by using scanf(" %[^\n]", s->name) which
+   reads the full line including spaces, and the leading space discards
+   any leftover newline from the previous input.
+
+2. Input validation for marks
+   When an invalid mark was entered (outside 0–100), the loop needed to
+   retry the same subject rather than moving on. Solved using i-- inside
+   the validation block so the loop counter steps back and prompts for
+   the same subject again.
+
+3. Menu option numbering after adding bestStudent()
+   Adding a 5th feature mid-development meant updating the menu labels,
+   the switch cases, and the while condition (choice != 6) all together.
+   Missed one initially which caused Exit to stop working — resolved by
+   checking all three places systematically.
 ```
 
 ---
 
-### Challenges Faced
+## Future Improvements
 
-Describe any difficulties you encountered and how you resolved them.
-
-```text
-Write your answer here.
-```
-
-_Good luck — focus on understanding the logic, not just making the program run._
+- Dynamic memory allocation instead of a fixed-size array
+- Binary file storage for faster read/write
+- More advanced search and sort algorithms
+- Database integration
